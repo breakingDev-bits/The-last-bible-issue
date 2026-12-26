@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090a0c;
+    color: #e8e4dc;
+    font: 1.05rem/1.7 "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+}
+
+.light,
+.hero svg,
+.fog,
+.hero-text {
+    position: absolute;
+    pointer-events: none;
+}
+
+.light {
+    inset: 0;
+    background: radial-gradient(
+        circle 300px at var(--x, 50%) var(--y, 75%),
+        rgba(232, 228, 220, 0.2),
+        transparent
+    );
+}
+
+.hero svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.fog {
+    left: -5%;
+    right: -5%;
+    bottom: 0;
+    height: 25%;
+    background: linear-gradient(
+        to top,
+        rgba(136, 132, 114, 0.16),
+        transparent
+    );
+    animation: fog 20s ease-in-out infinite;
+}
+
+.hero-text {
+    top: 9vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+}
+
+.line {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+.status {
+    font: 0.85rem monospace;
+    color: #9a958b;
+    margin: 0.3rem 0 1.5rem;
+}
+
+.button {
+    display: inline-block;
+    pointer-events: auto;
+    background: #c85a32;
+    color: #090a0c;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.9rem 1.8rem;
+}
+
+a:focus-visible {
+    outline: 2px solid #e8e4dc;
+    outline-offset: 3px;
+}
+
+.blink {
+    animation: blink 2s infinite;
+}
+
+.flicker {
+    animation: flicker 7s infinite;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4rem 1rem 1rem;
+}
+
+.page {
+    position: relative;
+    margin-bottom: 4rem;
+    padding: 2.5rem clamp(1.2rem, 5vw, 3rem);
+    background: #1a1814 repeating-linear-gradient(
+        transparent 0 31px,
+        rgba(154, 149, 139, 0.12) 31px 32px
+    );
+    box-shadow: 0 12px 30px #000;
+    transform: rotate(-0.6deg);
+}
+
+.page:nth-child(even) {
+    transform: rotate(0.6deg);
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 130px;
+    height: 28px;
+    margin-left: -65px;
+    background: rgba(212, 190, 150, 0.3);
+    transform: rotate(-2deg);
+}
+
+h2,
+h3 {
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    color: #c85a32;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    color: #9a958b;
+    margin-top: 1.5rem;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+li::before {
+    content: "☐";
+    color: #9a958b;
+}
+
+.done li::before {
+    content: "☑";
+    color: #c85a32;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card {
+    border: 1px dashed #4a453c;
+    padding: 1.2rem;
+    text-align: center;
+}
+
+.page a,
+footer a {
+    color: #e07a52;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.js .page {
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+.js .page.visible {
+    opacity: 1;
+}
+
+@keyframes fog {
+    50% {
+        transform: translateX(30px);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes flicker {
+    0%,
+    90%,
+    94%,
+    100% {
+        opacity: 1;
+    }
+
+    92%,
+    96% {
+        opacity: 0.2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

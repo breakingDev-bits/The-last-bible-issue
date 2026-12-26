@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="styles.css">
+        <title>The Last Bible</title>
+    </head>
+<body>
+    <header class="hero">
+    <div class="light"></div>
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+        <pattern id="win" width="26" height="32" patternUnits="userSpaceOnUse">
+            <rect x="8" y="10" width="9" height="13" fill="#07080a"/>
+        </pattern>
+        </defs>
+        <g fill="#9a958b" opacity=".5">
+        <circle cx="120" cy="90" r="1.5"/><circle cx="260" cy="50" r="1"/><circle cx="420" cy="130" r="1"/>
+        <circle cx="590" cy="60" r="1.5"/><circle cx="760" cy="110" r="1"/><circle cx="900" cy="70" r="1.5"/>
+        </g>
+        <path fill="none" stroke="#3a4048" stroke-width="5" d="M482 600V390Q482 370 505 370"/>
+        <g class="flicker">
+        <path fill="#e8c98a" opacity=".1" d="M497 378H513L548 600H462Z"/>
+        <ellipse cx="505" cy="376" rx="10" ry="6" fill="#f0d9a0"/>
+        </g>
+        <path fill="#12151a" d="M0 600V420H130V600ZM140 600V340H170V322H215V340H260V600ZM270 600V390H450V600ZM550 600V320H690V600ZM700 600V400L755 375L810 400V600ZM820 600V360H920V600ZM930 600V430H1000V600Z"/>
+        <path fill="url(#win)" d="M0 430H130V600H0ZM140 350H260V600H140ZM270 400H450V600H270ZM550 330H690V600H550ZM700 410H810V600H700ZM820 370H920V600H820ZM930 440H1000V600H930Z"/>
+        <rect class="flicker" x="590" y="362" width="9" height="13" fill="#c85a32"/>
+        <path stroke="#3a4048" stroke-width="2" fill="none" d="M80 420L100 220L120 420M86 360H114M92 300H108M96 260H104M86 360L108 300M114 360L92 300"/>
+        <circle class="blink" cx="100" cy="218" r="4" fill="#c85a32"/>
+    </svg>
+    <div class="fog"></div>
+    <div class="hero-text">
+        <h1>The Last Bible</h1>
+        <p class="line">Ночь здесь по-настоящему тёмная</p>
+        <p class="status">В разработке</p>
+        <a class="button" href="#download">Скачать тестовую версию</a>
+    </div>
+    </header>
+
+    <main>
+    <section class="page">
+        <h2>О мире</h2>
+        <p>The Last Bible: хоррор-выживание в открытом мире. Песочница на Godot с мультиплеером. Сейчас это ранние тестовые сборки.</p>
+    </section>
+    <section class="page">
+        <h2>Возможности</h2>
+        <h3>Уже есть</h3>
+        <ul class="done">
+        <li>Многопользовательский режим</li>
+        </ul>
+        <h3>В планах</h3>
+        <ul>
+        <li>По-настоящему тёмные ночи с медленной адаптацией зрения</li>
+        <li>Глубокая медицина, препараты и их эффекты</li>
+        <li>Записки</li>
+        <li>Кассеты</li>
+        <li>Редкие здания</li>
+        <li>Существа</li>
+        <li>Другие люди и бандиты</li>
+        <li>Одна глобальная цель</li>
+        </ul>
+    </section>
+    <section class="page" id="download">
+        <h2>Загрузка</h2>
+        <div class="cards">
+        <div class="card">Windows<br><a href="https://github.com/breakingDev-bits/The-last-bible-issue/releases" target="_blank" rel="noopener noreferrer">Открыть страницу загрузок</a></div>
+        <div class="card">Linux<br><a href="https://github.com/breakingDev-bits/The-last-bible-issue/releases" target="_blank" rel="noopener noreferrer">Открыть страницу загрузок</a></div>
+        </div>
+        <p>Ранние тестовые сборки могут содержать ошибки.</p>
+    </section>
+    <section class="page">
+        <h2>Обратная связь</h2>
+        <p>Предложить идею или сообщить о баге</p>
+        <a href="https://github.com/breakingDev-bits/The-last-bible-issue/issues" target="_blank" rel="noopener noreferrer">Перейти к обсуждениям и ошибкам</a>
+    </section>
+    </main>
+
+    <footer>
+    <p>The Last Bible</p>
+    <a href="https://github.com/breakingDev-bits/The-last-bible-issue" target="_blank" rel="noopener noreferrer">Проект на GitHub</a>
+    </footer>
+<script src="main.js"></script>
+</body>
+</html>
