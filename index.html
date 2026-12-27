@@ -8,28 +8,10 @@
     </head>
 <body>
     <header class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Снежная улица ночью">
+        <source src="snowy-lamp.mp4" type="video/mp4">
+    </video>
     <div class="light"></div>
-    <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-        <pattern id="win" width="26" height="32" patternUnits="userSpaceOnUse">
-            <rect x="8" y="10" width="9" height="13" fill="#07080a"/>
-        </pattern>
-        </defs>
-        <g fill="#9a958b" opacity=".5">
-        <circle cx="120" cy="90" r="1.5"/><circle cx="260" cy="50" r="1"/><circle cx="420" cy="130" r="1"/>
-        <circle cx="590" cy="60" r="1.5"/><circle cx="760" cy="110" r="1"/><circle cx="900" cy="70" r="1.5"/>
-        </g>
-        <path fill="none" stroke="#3a4048" stroke-width="5" d="M482 600V390Q482 370 505 370"/>
-        <g class="flicker">
-        <path fill="#e8c98a" opacity=".1" d="M497 378H513L548 600H462Z"/>
-        <ellipse cx="505" cy="376" rx="10" ry="6" fill="#f0d9a0"/>
-        </g>
-        <path fill="#12151a" d="M0 600V420H130V600ZM140 600V340H170V322H215V340H260V600ZM270 600V390H450V600ZM550 600V320H690V600ZM700 600V400L755 375L810 400V600ZM820 600V360H920V600ZM930 600V430H1000V600Z"/>
-        <path fill="url(#win)" d="M0 430H130V600H0ZM140 350H260V600H140ZM270 400H450V600H270ZM550 330H690V600H550ZM700 410H810V600H700ZM820 370H920V600H820ZM930 440H1000V600H930Z"/>
-        <rect class="flicker" x="590" y="362" width="9" height="13" fill="#c85a32"/>
-        <path stroke="#3a4048" stroke-width="2" fill="none" d="M80 420L100 220L120 420M86 360H114M92 300H108M96 260H104M86 360L108 300M114 360L92 300"/>
-        <circle class="blink" cx="100" cy="218" r="4" fill="#c85a32"/>
-    </svg>
     <div class="fog"></div>
     <div class="hero-text">
         <h1>The Last Bible</h1>
