@@ -200,19 +200,54 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') showSlide(currentSlide + 1);
 });
 
-let touchStartX = null;
+let touchStart = null;
 
 slider.addEventListener('touchstart', event => {
-  touchStartX = event.changedTouches[0].clientX;
+  if (event.target.closest('button, a, input, textarea, select')) {
+    touchStart = null;
+    return;
+  }
+
+  if (event.touches.length !== 1) {
+    touchStart = null;
+    return;
+  }
+
+  const touch = event.changedTouches[0];
+  touchStart = {
+    x: touch.clientX,
+    y: touch.clientY,
+    time: Date.now()
+  };
 }, { passive: true });
 
 slider.addEventListener('touchend', event => {
-  if (touchStartX === null) return;
-  const distance = event.changedTouches[0].clientX - touchStartX;
-  touchStartX = null;
-  if (Math.abs(distance) > 50) {
-    showSlide(currentSlide + (distance < 0 ? 1 : -1));
+  if (!touchStart || event.changedTouches.length !== 1) {
+    touchStart = null;
+    return;
   }
+
+  const touch = event.changedTouches[0];
+  const distanceX = touch.clientX - touchStart.x;
+  const distanceY = touch.clientY - touchStart.y;
+  const elapsed = Date.now() - touchStart.time;
+  const horizontalThreshold = Math.max(80, window.innerWidth * 0.14);
+
+  touchStart = null;
+
+  const isHorizontalSwipe =
+    Math.abs(distanceX) >= horizontalThreshold &&
+    Math.abs(distanceX) > Math.abs(distanceY) * 1.8 &&
+    elapsed >= 180 &&
+    elapsed <= 1200;
+
+  if (isHorizontalSwipe) {
+    showSlide(currentSlide + (distanceX < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
+slider.addEventListener('touchcancel', () => {
+  touchStart = null;
 }, { passive: true });
 
 showSlide(0, false);
