@@ -15,12 +15,97 @@ body {
     overflow-x: hidden;
 }
 
-.language-switcher {
+.site-header {
     position: fixed;
-    top: 1rem;
-    right: 1rem;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 64px;
+    padding: 0.75rem 1.25rem;
     z-index: 40;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: rgba(9, 10, 12, 0.94);
+    border-bottom: 1px solid rgba(200, 90, 50, 0.55);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+}
+
+.social-links,
+.slide-tabs,
+.language-switcher {
+    pointer-events: auto;
+}
+
+.slide-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid rgba(154, 149, 139, 0.5);
+    background: rgba(9, 10, 12, 0.82);
+}
+
+.header-divider {
+    width: 1px;
+    height: 2.5rem;
+    flex: 0 0 1px;
+    background: rgba(154, 149, 139, 0.55);
+}
+
+.slide-tabs button {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.9rem;
+    border: 0;
+    background: transparent;
+    color: #b2ada3;
+    font: 600 0.78rem/1 "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.slide-tabs button:hover,
+.slide-tabs button:focus-visible {
+    color: #e8e4dc;
+}
+
+.slide-tabs button[aria-current="true"] {
+    background: #c85a32;
+    color: #090a0c;
+}
+
+.social-links {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.8rem;
+    background: rgba(9, 10, 12, 0.75);
+    border: 1px solid rgba(154, 149, 139, 0.5);
+    color: #e8e4dc;
+    font-size: 0.75rem;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    background: #c85a32;
+    color: #090a0c;
+}
+
+.language-switcher {
+    display: flex;
+    margin-left: auto;
     gap: 0.25rem;
     padding: 0.25rem;
     background: rgba(9, 10, 12, 0.75);
@@ -65,14 +150,6 @@ body {
     pointer-events: none;
 }
 
-.light {
-    inset: 0;
-    background: radial-gradient(
-        circle 300px at var(--x, 50%) var(--y, 75%),
-        rgba(232, 228, 220, 0.2),
-        transparent
-    );
-}
 
 .hero svg {
     inset: 0;
@@ -140,15 +217,55 @@ a:focus-visible {
     animation: flicker 7s infinite;
 }
 
-main {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 4rem 1rem 1rem;
+main.content-slider {
+    position: relative;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    background: #090a0c;
+}
+
+.slide-track {
+    display: flex;
+    width: 300%;
+    min-height: 100vh;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide {
+    width: 33.333333%;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 5.5rem max(1rem, calc((100vw - 1180px) / 2)) 4.5rem;
+}
+
+.slide-grid {
+    width: min(1180px, 100%);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+}
+
+.slide-grid-single {
+    grid-template-columns: 1fr;
+}
+
+.slide-grid-single .page {
+    width: min(760px, 100%);
+    justify-self: center;
+    text-align: center;
+}
+
+.slide-grid-download {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
 }
 
 .page {
     position: relative;
-    margin-bottom: 4rem;
+    margin: 0;
     padding: 2.5rem clamp(1.2rem, 5vw, 3rem);
     background: #1a1814 repeating-linear-gradient(
         transparent 0 31px,
@@ -224,6 +341,65 @@ footer a {
     color: #e07a52;
 }
 
+.slider-controls {
+    position: absolute;
+    left: 50%;
+    bottom: 1.25rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transform: translateX(-50%);
+}
+
+.slider-dots {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.slider-dots button,
+.slider-arrow {
+    border: 1px solid rgba(154, 149, 139, 0.65);
+    background: rgba(9, 10, 12, 0.92);
+    color: #e8e4dc;
+    cursor: pointer;
+}
+
+.slider-dots button {
+    width: 0.75rem;
+    height: 0.75rem;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.slider-dots button[aria-current="true"] {
+    background: #c85a32;
+    border-color: #c85a32;
+}
+
+.slider-arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.1rem;
+}
+
+.slider-arrow:hover,
+.slider-arrow:focus-visible,
+.slider-dots button:hover,
+.slider-dots button:focus-visible {
+    border-color: #c85a32;
+    color: #c85a32;
+}
+
+.language-changing [data-i18n],
+.language-changing [data-i18n-aria] {
+    animation: languageSwap 0.32s ease;
+}
+
+.language-changing .language-switcher button {
+    animation: languageButton 0.32s ease;
+}
+
 footer {
     text-align: center;
     padding: 2rem 1rem;
@@ -264,6 +440,35 @@ footer {
     }
 }
 
+@keyframes languageSwap {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+    45% {
+        opacity: 0;
+        transform: translateY(-8px);
+        filter: blur(3px);
+    }
+    55% {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(3px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes languageButton {
+    50% {
+        transform: scale(0.88);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -272,5 +477,69 @@ footer {
     * {
         animation: none !important;
         transition: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        min-height: 58px;
+        padding: 0.55rem 0.6rem;
+    }
+
+    .header-divider {
+        display: none;
+    }
+
+    .social-links {
+        display: none;
+    }
+
+    .social-links a {
+        min-height: 2.25rem;
+        padding: 0.45rem 0.55rem;
+        font-size: 0.65rem;
+    }
+
+    .language-switcher button {
+        min-width: 2.15rem;
+        padding: 0.35rem 0.25rem;
+    }
+
+    .slide-tabs {
+        position: static;
+        left: auto;
+        order: 0;
+        transform: none;
+        flex: 1;
+        margin-right: 0.35rem;
+    }
+
+    .slide-tabs button {
+        flex: 1;
+        min-height: 2.1rem;
+        padding: 0.4rem 0.35rem;
+        font-size: 0.68rem;
+    }
+
+    .slide {
+        align-items: start;
+        min-height: 100vh;
+        padding: 2rem 1rem 5.5rem;
+        overflow-y: auto;
+    }
+
+    .slide-grid,
+    .slide-grid-single,
+    .slide-grid-download {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .page {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .slider-controls {
+        bottom: 0.75rem;
     }
 }

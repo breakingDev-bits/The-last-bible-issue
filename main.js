@@ -1,6 +1,9 @@
 const hero = document.querySelector('.hero');
 const translations = {
   ru: {
+    mainTab: 'Главная',
+    downloadTab: 'Скачать',
+    feedbackTab: 'Обратная связь',
     tagline: 'Ночь здесь по-настоящему тёмная',
     status: 'В разработке',
     downloadButton: 'Скачать тестовую версию',
@@ -28,6 +31,9 @@ const translations = {
     videoDescription: 'Снежная улица ночью'
   },
   uk: {
+    mainTab: 'Головна',
+    downloadTab: 'Завантажити',
+    feedbackTab: 'Зворотний зв’язок',
     tagline: 'Ніч тут справді темна',
     status: 'У розробці',
     downloadButton: 'Завантажити тестову версію',
@@ -55,6 +61,9 @@ const translations = {
     videoDescription: 'Сніжна вулиця вночі'
   },
   en: {
+    mainTab: 'Main',
+    downloadTab: 'Download',
+    feedbackTab: 'Feedback',
     tagline: 'The night is truly dark here',
     status: 'In development',
     downloadButton: 'Download test version',
@@ -85,24 +94,37 @@ const translations = {
 
 function setLanguage(language) {
   const dictionary = translations[language] || translations.ru;
+  const isChanging = document.documentElement.dataset.languageInitialized === 'true';
 
-  document.documentElement.lang = language;
-  document.querySelectorAll('[data-i18n]').forEach(element => {
-    const key = element.dataset.i18n;
-    if (dictionary[key]) element.textContent = dictionary[key];
-  });
-  document.querySelectorAll('[data-i18n-aria]').forEach(element => {
-    const key = element.dataset.i18nAria;
-    if (dictionary[key]) element.setAttribute('aria-label', dictionary[key]);
-  });
-  document.querySelectorAll('[data-language]').forEach(button => {
-    if (button.dataset.language === language) {
-      button.setAttribute('aria-current', 'true');
-    } else {
-      button.removeAttribute('aria-current');
-    }
-  });
-  document.title = 'The Last Bible';
+  if (isChanging) {
+    document.body.classList.add('language-changing');
+  }
+
+  window.setTimeout(() => {
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = element.dataset.i18n;
+      if (dictionary[key]) element.textContent = dictionary[key];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(element => {
+      const key = element.dataset.i18nAria;
+      if (dictionary[key]) element.setAttribute('aria-label', dictionary[key]);
+    });
+    document.querySelectorAll('[data-language]').forEach(button => {
+      if (button.dataset.language === language) {
+        button.setAttribute('aria-current', 'true');
+      } else {
+        button.removeAttribute('aria-current');
+      }
+    });
+    document.title = 'The Last Bible';
+  }, isChanging ? 160 : 0);
+
+  window.setTimeout(() => {
+    document.body.classList.remove('language-changing');
+  }, isChanging ? 380 : 0);
+
+  document.documentElement.dataset.languageInitialized = 'true';
   try {
     localStorage.setItem('language', language);
   } catch (_) {
@@ -124,27 +146,73 @@ document.querySelectorAll('[data-language]').forEach(button => {
   button.addEventListener('click', () => setLanguage(button.dataset.language));
 });
 
-if (!matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) {
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--x', (e.clientX - r.left) + 'px');
-    hero.style.setProperty('--y', (e.clientY - r.top) + 'px');
+const slider = document.querySelector('.content-slider');
+const slideTrack = document.querySelector('.slide-track');
+const slides = Array.from(document.querySelectorAll('.slide'));
+const slideButtons = Array.from(document.querySelectorAll('.slide-tabs [data-slide-button], .slider-dots [data-slide-button]'));
+let currentSlide = 0;
+
+function showSlide(index, shouldScroll = true) {
+  currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+  slideTrack.style.transform = `translateX(-${currentSlide * (100 / slides.length)}%)`;
+
+  slideButtons.forEach(button => {
+    if (Number(button.dataset.slideButton) === currentSlide) {
+      button.setAttribute('aria-current', 'true');
+    } else {
+      button.removeAttribute('aria-current');
+    }
   });
-  hero.addEventListener('pointerleave', () => {
-    hero.style.removeProperty('--x');
-    hero.style.removeProperty('--y');
+
+  slides.forEach((slide, slideIndex) => {
+    slide.setAttribute('aria-hidden', slideIndex === currentSlide ? 'false' : 'true');
   });
+
+  if (shouldScroll) {
+    slider.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.documentElement.classList.add('js');
-  document.querySelectorAll('.page').forEach(page => observer.observe(page));
-}
+document.querySelectorAll('[data-direction]').forEach(button => {
+  button.addEventListener('click', () => {
+    const direction = Number(button.dataset.direction);
+    showSlide(currentSlide + direction);
+  });
+});
+
+slideButtons.forEach(button => {
+  button.addEventListener('click', () => showSlide(Number(button.dataset.slideButton)));
+});
+
+document.querySelectorAll('.hero [data-slide-button]').forEach(button => {
+  button.addEventListener('click', () => showSlide(Number(button.dataset.slideButton)));
+});
+
+document.querySelectorAll('[data-slide]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    showSlide(Number(link.dataset.slide));
+  });
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showSlide(currentSlide - 1);
+  if (event.key === 'ArrowRight') showSlide(currentSlide + 1);
+});
+
+let touchStartX = null;
+
+slider.addEventListener('touchstart', event => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+
+slider.addEventListener('touchend', event => {
+  if (touchStartX === null) return;
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (Math.abs(distance) > 50) {
+    showSlide(currentSlide + (distance < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
+showSlide(0, false);
