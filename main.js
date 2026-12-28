@@ -28,7 +28,11 @@ const translations = {
     feedbackDescription: 'Предложить идею или сообщить о баге',
     feedbackLink: 'Перейти к обсуждениям и ошибкам',
     githubLink: 'Проект на GitHub',
-    videoDescription: 'Снежная улица ночью'
+    videoDescription: 'Снежная улица ночью',
+    featureMovement: 'Подкаты и почти реалистичное управление',
+    featureSurvival: 'Голод, жажда и здоровье (саму еду добавим позже)',
+    featureChat: 'Чат. Обсудите с вашим любимым, насколько всё сыро.',
+    featureGeneration: 'Процедурная генерация. В том же чате расскажите любимому, как прекрасно меняется поверхность.',
   },
   uk: {
     mainTab: 'Головна',
@@ -58,7 +62,11 @@ const translations = {
     feedbackDescription: 'Запропонувати ідею або повідомити про помилку',
     feedbackLink: 'Перейти до обговорень і помилок',
     githubLink: 'Проєкт на GitHub',
-    videoDescription: 'Сніжна вулиця вночі'
+    videoDescription: 'Сніжна вулиця вночі',
+    featureMovement: 'Підкати та майже реалістичне керування',
+    featureSurvival: 'Голод, спрага та здоров’я (саму їжу додамо пізніше)',
+    featureChat: 'Чат. Обговоріть із вашим коханим, наскільки все сире.',
+    featureGeneration: 'Процедурна генерація. У тому ж чаті розкажіть коханому, як чудово змінюється поверхня.',
   },
   en: {
     mainTab: 'Main',
@@ -88,7 +96,11 @@ const translations = {
     feedbackDescription: 'Suggest an idea or report a bug',
     feedbackLink: 'Go to discussions and bug reports',
     githubLink: 'Project on GitHub',
-    videoDescription: 'Snowy street at night'
+    videoDescription: 'Snowy street at night',
+    featureMovement: 'Sliding and near-realistic movement',
+    featureSurvival: 'Hunger, thirst and health (actual food coming later)',
+    featureChat: 'Chat. Discuss with your beloved just how rough everything is.',
+    featureGeneration: 'Procedural generation. In that same chat, tell your beloved how beautifully the terrain changes.',
   }
 };
 
