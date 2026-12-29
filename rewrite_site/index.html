@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>The Last Bible</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
 </head>
 <body>
     <header>
@@ -13,37 +14,39 @@
             <h1>The Last Bible</h1>
         </div>
         <div class="spliter-header"></div>
-        <p class="header-status">Project in development</p>
+        <p class="header-status" data-i18n="headerStatus">Проект в разработке</p>
+        <div class="language-switch" aria-label="Выбор языка">
+            <button type="button" data-language="ru" aria-label="Русский">RU</button>
+            <button type="button" data-language="uk" aria-label="Українська">UA</button>
+            <button type="button" data-language="en" aria-label="English">EN</button>
+        </div>
     </header>
     <main>
         <div class="Left-Main">
-            <h2>О игре</h2>
-            <p>The Last Bible: мультиплеерная игра с открытым миром на Godot.</p>
-            <a href="https://github.com/breakingDev-bits/The-last-bible-issue/releases">Скачать тестовую сборку</a>
+            <h2 data-i18n="aboutTitle">О игре</h2>
+            <p data-i18n="aboutText">The Last Bible: мультиплеерная игра с открытым миром на Godot.</p>
+            <a class="download-button" href="https://github.com/breakingDev-bits/The-last-bible-issue/releases" data-i18n="download">Скачать</a>
         </div>
         <div class="Right-Main">
             
             <div class="Upper-Right-Main">
-                <h1>Жанры</h1>
-                <ul class="genre-list" aria-label="Жанры игры">
-                    <li>Открытый мир</li>
-                    <li>Мультиплеер</li>
-                    <li>Выживание</li>
-                    <li>Симулятор</li>
-                    <li>Приключение</li>
+                <h1 data-i18n="genresTitle">Жанры</h1>
+                <ul class="genre-list" aria-label="Жанры игры" data-i18n-aria="genresLabel">
+                    <li data-i18n="genreOpenWorld">Открытый мир</li>
+                    <li data-i18n="genreMultiplayer">Мультиплеер</li>
+                    <li data-i18n="genreSurvival">Выживание</li>
+                    <li data-i18n="genreSimulator">Симулятор</li>
+                    <li data-i18n="genreAdventure">Приключение</li>
                 </ul>
-                <nav class="socials" aria-label="Social media">
-                    <h3>Social media</h3>
+                <nav class="socials" aria-label="Социальные сети" data-i18n-aria="socialsLabel">
+                    <h3 data-i18n="socialsTitle">Социальные сети</h3>
                     <a href="https://t.me/+rWEaMdNnWPxhZDEy">Telegram</a>
                     <a href="https://github.com/breakingDev-bits/The-last-bible-issue">GitHub</a>
                 </nav>
             </div>
             <div class="Bootom-Right-Main">
-                <nav class="main-actions" aria-label="Разделы проекта">
-                    <a href="#">Скриншоты</a>
-                    <a href="#">Обсудить проблемы</a>
-                    <a href="#">О проекте</a>
-                </nav>
+                <h2 data-i18n="projectStatusTitle">Состояние проекта</h2>
+                <p class="development-status" data-i18n="projectStatus">В разработке</p>
             </div>
         </div>
     </main>
